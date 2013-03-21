@@ -1,7 +1,8 @@
 Welcome to the [WebRTC-Experiment](https://webrtc-experiment.appspot.com/) wiki!
 
-1. [RTCPeerConnection Documentation](https://github.com/muaz-khan/WebRTC-Experiment/wiki/RTCPeerConnection-Documentation)
-2. [How to use multi ports with RTCDataChannels for multi user experience in Firefox?](https://github.com/muaz-khan/WebRTC-Experiment/wiki/How-to-use-multi-ports-with-RTCDataChannels-for-multi-user-experience-in-Firefox%3F)
+1. [RTCDataConnection](https://github.com/muaz-khan/WebRTC-Experiment/wiki/RTCDataConnection) - `RTCDataConnection` is a library sits top of `RTCPeerConnection` and `RTCDataChannel` to bring easiest file and data sharing experience. `RTCDataConnection` auto-handles multi-user data connectivity like [file broadcasting](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/p2p-share) or [group file sharing](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/file-hangout).
+2. [RTCPeerConnection Documentation](https://github.com/muaz-khan/WebRTC-Experiment/wiki/RTCPeerConnection-Documentation)
+3. [How to use multi ports with RTCDataChannels for multi user experience in Firefox?](https://github.com/muaz-khan/WebRTC-Experiment/wiki/How-to-use-multi-ports-with-RTCDataChannels-for-multi-user-experience-in-Firefox%3F)
 
 | A few documents for newbies and beginners        |
 | ------------- |
