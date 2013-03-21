@@ -11,7 +11,7 @@
 ### `RTCDataConnection` allows you:
 
 1. **Implement** file or data sharing feature in your **own site**, in **maximum 2 minutes**!
-2. Share data or file over `one-one-one`, `one-to-many`, or `many-to-many`, in **maximum two minutes**!
+2. Share data or file over `one-to-one`, `one-to-many`, or `many-to-many`, in **maximum two minutes**!
 
 `RTCDataConnection` makes it very easy to use **RTCDataChannel API**s to share whatever you want (on both chrome and firefox):
 
@@ -63,10 +63,10 @@ var rtcDataConnection = new RTCDataConnection({
     // onFileReceived is optional
     onFileReceived: function (fileName) {},
 
-    // getFileStats is optional
+    // getFileStats is optional / data.items
     getFileStats: function (data) {},
 
-    // onFileSent is optional
+    // onFileSent is optional / file.name
     onFileSent: function (file) {}
 });
 
@@ -165,7 +165,7 @@ You can manage whether you want to share as:
 Only above **three directions** are supported in the moment. You can set these directions like this:
 
 ```javascript
-rtcDataConnection.direction = ‘one-to-one';
+rtcDataConnection.direction = 'one-to-one';
 ```
 
 You must set above line before calling: `rtcDataConnection.initDataConnection()`
@@ -198,6 +198,159 @@ ManuallyJoinButton.onclick = function () {
 }
 ```
 
-### Explaining RTCDataConnection in details
+## Explaining RTCDataConnection in details
 
-This section is under construction.
+### onopen
+
+RTCDataConnection object will call this method as soon as data connection's `onopen` will event fire.
+
+### onmessage
+
+This method will be called on receiving **each new** data message or file.
+
+### onclose
+
+RTCDataConnection object will call this method as soon as data connection's `onclose` will event fire.
+
+
+### onerror
+
+RTCDataConnection object will call this method as soon as data connection's `onerror` event will fire.
+
+### openSignalingChannel
+
+This method is aimed to open socket.io connection. Here is an example:
+
+```javascript
+var rtcDataConnection = new RTCDataConnection({
+    openSignalingChannel: function (config) {
+        var socket = io.connect('http://your-site:8888');
+        socket.channel = config.channel || 'WebRTC-Experiment';
+		socket.on('message', config.onmessage);
+		
+        socket.send = function (data) {
+            socket.emit('message', data);
+        };
+
+        if (config.onopen) setTimeout(config.onopen, 1);
+        return socket;
+    }
+});
+```
+
+### direction
+
+1. Two people can share data or file
+2. A person can share file or data with **many others**
+3. A group of people can share data or file direclty and concurrently with each other
+
+So:
+
+1. `one-to-one` value can be used to limit the number of connections
+2. `one-to-many` value is for broadcasting data or file
+3. `many-to-many` is a real-life usage!
+
+### onNewConnection
+
+This method is called as soon as the clue of other person found.
+
+By default, `RTCDataConnection` tries to auto-open data connections between these two persons.
+
+You can [manually open](https://github.com/muaz-khan/WebRTC-Experiment/wiki/RTCDataConnection#example-2-manually-opening-data-connection-on-the-participants-side--demo) data connections by using `onNewConnection` and `connect` methods.
+
+### onFileReceived
+
+```javascript
+var rtcDataConnection = new RTCDataConnection({
+    onFileReceived: function (fileName) {
+        console.debug('File <' + fileName + '> received successfully.');
+    }
+});
+```
+
+### getFileStats
+
+```javascript
+var rtcDataConnection = new RTCDataConnection({
+    getFileStats: function (data) {
+        console.log(data.items, ' items reamining');
+    }
+});
+```
+
+It is a **progress** or **stats** of the current file sharing.
+
+### onFileSent
+
+```javascript
+var rtcDataConnection = new RTCDataConnection({
+    onFileSent: function (file) {
+        console.debug('File <' + file.name + '> sent successfully.');
+    }
+});
+```
+
+
+### initDataConnection
+
+If 10 people want to share data or files; only `userA` should call this method:
+
+```javascript
+rtcDataConnection.initDataConnection();
+```
+
+This method initiates the data connection. The person who calls this method is known as **broadcaster** or **initiator** or **owner** of the data session.
+
+### send
+
+```javascript
+// INPUT TYPE=FILE ---- file of any size!
+rtcDataConnection.send(File);
+
+// any javascript data type
+rtcDataConnection.send({
+	data: [0,1,2,3,4,5,6,7,8,9]
+});
+
+// maximum 1000 chars of text message [will be fixed soon]
+rtcDataConnection.send('string ----- text');
+```
+
+You can send anything directly!
+
+### connect
+
+If you want to manually open data connections; call `connect` method:
+
+```javascript
+rtcDataConnection.connect({
+    id: user.id,
+    session: user.session
+});
+```
+
+See more information [here](https://github.com/muaz-khan/WebRTC-Experiment/wiki/RTCDataConnection#example-2-manually-opening-data-connection-on-the-participants-side--demo).
+
+### How RTCDataConnection Works?
+
+As soon as you'll call `rtcDataConnection.initDataConnection()`, RTCDataConnection will:
+
+1. Opens a **new socket** known as **default socket**
+2. It calls `openSignalingChannel` method to open that socket
+3. It creates a unique token for your session
+4. It starts transmitting your ID and your session's ID over that **new socket**
+
+If one of your friends opens the **same page**; you don't need to call `rtcDataConnection.initDataConnection()` in his side.
+
+`RTCDataConnection` will auto-open data ports between you and your friend.
+
+If you want to manually open data ports between you and your friend; use `onNewConnection` method as explained [above](https://github.com/muaz-khan/WebRTC-Experiment/wiki/RTCDataConnection#example-2-manually-opening-data-connection-on-the-participants-side--demo).
+
+When you try to send a file:
+
+1. If you're using Firefox; RTCDataConnection will send that file directly
+2. If you're using chrome; RTCDataConnection will read your file as `Data URL`; split it in chunks; and transfer that chunks in a loop.
+
+**Chrome Canary** will start supporting **SCTP** streams from tomorrow (March, 22, 2013). However, you need to enable a flag using `chrome://flags`.
+
+Alongwith **SCTP** streams; they'll also support **Blob** as **binaryType**; so we will be able to share files or blobs direclty!
