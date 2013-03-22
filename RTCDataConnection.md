@@ -370,7 +370,18 @@ var rtcDataConnection = new RTCDataConnection({
         div.innerHTML = message;
         chatOutput.appendChild(div);
     },
-    openSignalingChannel: function (config) {}
+    openSignalingChannel: function (config) {
+        var socket = io.connect('http://your-site:8888');
+        socket.channel = config.channel || 'WebRTC-RTCDataConnection';
+        socket.on('message', config.onmessage);
+
+        socket.send = function (data) {
+            socket.emit('message', data);
+        };
+
+        if (config.onopen) setTimeout(config.onopen, 1);
+        return socket;
+    }
 });
 
 var chatOutput = document.getElementById('chat-output');
@@ -397,7 +408,18 @@ document.getElementById('chat-input').onchange = function () {
 
 ```javascript
 var rtcDataConnection = new RTCDataConnection({
-    openSignalingChannel: function (config) {},
+    openSignalingChannel: function (config) {
+        var socket = io.connect('http://your-site:8888');
+        socket.channel = config.channel || 'WebRTC-RTCDataConnection';
+        socket.on('message', config.onmessage);
+
+        socket.send = function (data) {
+            socket.emit('message', data);
+        };
+
+        if (config.onopen) setTimeout(config.onopen, 1);
+        return socket;
+    },
     onFileReceived: function (fileName) {
         document.getElementById('quick-info').innerHTML = fileName + ' received.';
     },
