@@ -129,7 +129,7 @@ document.querySelector('file').onchange = function () {
 You can send text messages or data like this:
 
 ```javascript
-document.querySelector('input').onclick = function () {
+document.querySelector('input').onchange = function () {
      rtcDataConnection.send(this.value);
 };
 
@@ -162,19 +162,14 @@ You can manage whether you want to share as:
 2. **one-to-many**
 3. **many-to-many**
 
-Only above **three directions** are supported in the moment. You can set these directions like this:
-
-```javascript
-rtcDataConnection.direction = 'one-to-one';
-```
-
-You must set above line before calling: `rtcDataConnection.initDataConnection()`
+Only above **three directions** are supported in the moment.
 
 ### Example 1: Simplest Usage of RTCDataConnection / [Demo](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCDataConnection/RTCDataConnection-Simple-Test.html)
 
 ```javascript
 var rtcDataConnection = new RTCDataConnection({
-    onmessage: function (message) {}
+    onmessage: function (message) {},
+    openSignalingChannel: function (config) {}
 });
 rtcDataConnection.initDataConnection();
 ```
@@ -189,7 +184,7 @@ var rtcDataConnection = new RTCDataConnection({
     },
 });
 
-ManuallyJoinButton.onclick = function () {
+[Manually_Open_DataConnection_Button].onclick = function () {
     /* accessing window.user_info_in_memory object from memory or database */
     rtcDataConnection.connect({
         id: window.user_info_in_memory.id,
@@ -202,7 +197,7 @@ ManuallyJoinButton.onclick = function () {
 
 ### onopen
 
-RTCDataConnection object will call this method as soon as data connection's `onopen` will event fire.
+RTCDataConnection object will call this method as soon as data connection's `onopen` event will fire.
 
 ### onmessage
 
@@ -210,7 +205,7 @@ This method will be called on receiving **each new** data message or file.
 
 ### onclose
 
-RTCDataConnection object will call this method as soon as data connection's `onclose` will event fire.
+RTCDataConnection object will call this method as soon as data connection's onclose event will fire.
 
 
 ### onerror
@@ -226,8 +221,8 @@ var rtcDataConnection = new RTCDataConnection({
     openSignalingChannel: function (config) {
         var socket = io.connect('http://your-site:8888');
         socket.channel = config.channel || 'WebRTC-Experiment';
-		socket.on('message', config.onmessage);
-		
+        socket.on('message', config.onmessage);
+
         socket.send = function (data) {
             socket.emit('message', data);
         };
@@ -252,9 +247,9 @@ So:
 
 ### onNewConnection
 
-This method is called as soon as the clue of other person found.
+Each new user's session ID will be passed over this method. Session IDs allows `RTCDataConnection` object to exchange SDP/ICE between two or more users.
 
-By default, `RTCDataConnection` tries to auto-open data connections between these two persons.
+By default, `RTCDataConnection` tries to **auto-open** data connections between these two persons.
 
 You can [manually open](https://github.com/muaz-khan/WebRTC-Experiment/wiki/RTCDataConnection#example-2-manually-opening-data-connection-on-the-participants-side--demo) data connections by using `onNewConnection` and `connect` methods.
 
@@ -309,7 +304,7 @@ rtcDataConnection.send(File);
 
 // any javascript data type
 rtcDataConnection.send({
-	data: [0,1,2,3,4,5,6,7,8,9]
+    data: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 });
 
 // maximum 1000 chars of text message [will be fixed soon]
@@ -354,3 +349,71 @@ When you try to send a file:
 **Chrome Canary** will start supporting **SCTP** streams from tomorrow (March, 22, 2013). However, you need to enable a flag using `chrome://flags`.
 
 Alongwith **SCTP** streams; they'll also support **Blob** as **binaryType**; so we will be able to share files or blobs direclty!
+
+## Realtime Examples using RTCDataConnection
+
+### Write group text chatting app using RTCDataConnection
+
+```html
+<script src="https://bit.ly/RTCDataConnection-v1-0"></script>
+
+<div id="chat-output"></div>
+<input type="text" id="chat-input">
+
+<button id="init-session">Open Chatting Room</button>
+```
+
+```javascript
+var rtcDataConnection = new RTCDataConnection({
+    onmessage: function (message) {
+        var div = document.createElement('div');
+        div.innerHTML = message;
+        chatOutput.appendChild(div);
+    },
+    openSignalingChannel: function (config) {}
+});
+
+var chatOutput = document.getElementById('chat-output');
+
+document.getElementById('init-session').onclick = function () {
+    rtcDataConnection.initDataConnection();
+}
+
+document.getElementById('chat-input').onchange = function () {
+    rtcDataConnection.send(this.value);
+    this.value = '';
+};
+```
+
+### Write group file sharing app using RTCDataConnection
+
+```html
+<script src="https://bit.ly/RTCDataConnection-v1-0"></script>
+
+<input type="file">
+<div id="quick-info"></div>
+<button id="init-session">Open File Sharing Room</button>
+```
+
+```javascript
+var rtcDataConnection = new RTCDataConnection({
+    openSignalingChannel: function (config) {},
+    onFileReceived: function (fileName) {
+        document.getElementById('quick-info').innerHTML = fileName + ' received.';
+    },
+    onFileSent: function (file) {
+        document.getElementById('quick-info').innerHTML = file.name + ' sent.';
+    },
+    getFileStats: function (data) {
+        document.getElementById('quick-info').innerHTML = data.items + ' items remaining.';
+    }
+});
+
+document.getElementById('init-session').onclick = function () {
+    rtcDataConnection.initDataConnection();
+}
+
+document.querySelector('input[type=file]').onchange = function () {
+    rtcDataConnection.send(this.files[0]);
+};
+```
