@@ -484,7 +484,8 @@ var rtcDataConnection = new RTCDataConnection({
         document.getElementById('init-session').disabled = true;
 
         window.tempUser = user; /* storing in memory */
-    }
+    },
+    direction: 'one-to-one'
 });
 
 document.getElementById('init-session').onclick = function () {
