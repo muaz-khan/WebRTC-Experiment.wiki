@@ -439,3 +439,95 @@ document.querySelector('input[type=file]').onchange = function () {
     rtcDataConnection.send(this.files[0]);
 };
 ```
+
+### Write one-to-one file sharing app using RTCDataConnection
+
+Also **manually connect** data connections.
+
+```html
+<script src="https://bit.ly/RTCDataConnection-v1-0"></script>
+
+<input type="file">
+<div id="quick-info"></div>
+
+<button id="init-session">Open File Sharing Room</button>
+<button id="manually-connect" disabled>Manually Open Data Connection</button>
+```
+
+```javascript
+var rtcDataConnection = new RTCDataConnection({
+    openSignalingChannel: function (config) {
+        var socket = io.connect('http://your-site:8888');
+        socket.channel = config.channel || 'WebRTC-RTCDataConnection';
+        socket.on('message', config.onmessage);
+
+        socket.send = function (data) {
+            socket.emit('message', data);
+        };
+
+        if (config.onopen) setTimeout(config.onopen, 1);
+        return socket;
+    },
+    onFileReceived: function (fileName) {
+        document.getElementById('quick-info').innerHTML = fileName + ' received.';
+    },
+    onFileSent: function (file) {
+        document.getElementById('quick-info').innerHTML = file.name + ' sent.';
+    },
+    getFileStats: function (data) {
+        document.getElementById('quick-info').innerHTML = data.items + ' items remaining.';
+    },
+
+    /* onNewConnection is first step to manually open data connection */
+    onNewConnection: function (user) {
+        document.getElementById('manually-connect').disabled = false;
+        document.getElementById('init-session').disabled = true;
+
+        window.tempUser = user; /* storing in memory */
+    }
+});
+
+document.getElementById('init-session').onclick = function () {
+    rtcDataConnection.initDataConnection();
+};
+
+/* rtcDataConnection.connect is second but last step to manually open data connection */
+document.getElementById('manually-connect').onclick = function () {
+    /* accessing window.window.tempUser from memory */
+    rtcDataConnection.connect({
+        id: window.tempUser.id,
+        session: window.tempUser.session
+    });
+};
+
+document.querySelector('input[type=file]').onchange = function () {
+    rtcDataConnection.send(this.files[0]);
+};
+```
+
+### Using Firebase as Signaling Channel
+
+In all above examples, `socket.io` is used for signaling. You can use `Firebase` for signaling too:
+
+```html
+<script src="https://cdn.firebase.com/v0/firebase.js"></script>
+```
+
+```javascript
+var rtcDataConnection = new RTCDataConnection({
+    openSignalingChannel: function (config) {
+        var channel = config.channel || 'WebRTC-RTCDataConnection';
+        var socket = new Firebase('https://chat.firebaseIO.com/' + channel);
+        socket.channel = channel;
+        socket.on("child_added", function (data) {
+            config.onmessage && config.onmessage(data.val());
+        });
+        socket.send = function (data) {
+            this.push(data);
+        }
+        config.onopen && setTimeout(config.onopen, 1);
+        socket.onDisconnect().remove();
+        return socket;
+    }
+});
+```
