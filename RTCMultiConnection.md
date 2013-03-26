@@ -1,6 +1,8 @@
 **RTCMultiConnection** highly simplifies multi-user connectivity along with multi-session establishment. 
 
-### Getting started with RTCMultiConnection / [A few examples](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/)
+First of all, try [all-in-one RTCMultiConnection test](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/).
+
+#### Getting started with RTCMultiConnection / [A few examples](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/)
 
 You should link [this library](https://bit.ly/RTCMultiConnection-v1-0) for all below examples and demos.
 
@@ -22,11 +24,6 @@ var rtcMultiConnection = new RTCMultiConnection({
 });
 rtcMultiConnection.initSession();
 ```
-
-1. Default `direction` is `ManyToMany`; so you can skip that line.
-2. Default `session` is `AudioVideo`; so you can skip that line too.
-3. Only `openSignalingChannel` is mandatory.
-4. To understand how to write your own socket.io implementation in `openSignalingChannel` method; click [here](#openSignalingChannel);
 
 #### Write an `audio conferencing` application using `RTCMultiConnection` / [Demo](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/audioconferencing.html)
 
@@ -228,37 +225,47 @@ rtcMultiConnection.send('text message');
 
 For other demos, visit [here](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/).
 
-## Explaining RTCMultiConnection
+### Explaining RTCMultiConnection
 
-### initSession
+#### initSession
 
-This method starts/initializes a `new` session. Only **first user** should call it at once.
+This method initiates a **unique new** session. Must be called **once** by **first user** in the entire session.
 
-### direction
+Example:
+
+```javascript
+new RTCMultiConnection(configuration).initSession();
+```
+
+#### direction
 
 `direction` object allows you set the direction of your entire media session.
 
-1.	Direction.OneToOne
-2.	Direction.OneToMany
-3.	Direction.ManyToMany
-4.	Direction.OneWay
+| Browser        | Support           |
+| ------------- |:-------------:|
+| `Direction.OneToOne` | one-to-one |
+| `Direction.OneToMany` | one-to-many |
+| `Direction.ManyToMany` | many-to-many |
+| `Direction.OneWay` | one-way |
 
 
-### session
+#### session
 
 `session` object allows you set kind of session you want to be established.
 
-1.	Session.AudioVideoData		// audio + video + data
-2.	Session.AudioVideo			// audio + video
-3.	Session.AudioData			// only-audio + data
-4.	Session.VideoData			// only-video + data
-5.	Session.Audio				// only audio
-6.	Session.Video				// only video
-7.	Session.Data				// only data
-8.	Session.ScreenData			// screen + data
-9.	Session.Screen				// only screen
+| Browser        | Support           |
+| ------------- |:-------------:|
+| `Session.AudioVideoData` | audio + video + data |
+| `Session.AudioVideo` | audio + video |
+| `Session.AudioData` | only-audio + data |
+| `Session.VideoData` | only-video + data |
+| `Session.Audio` | only-audio |
+| `Session.Video` | only-video |
+| `Session.Data` | only-data |
+| `Session.ScreenData` | screen + data |
+| `Session.Screen` | only-screen |
 
-### openSignalingChannel
+#### openSignalingChannel
 
 `openSignalingChannel` method allows you set the signaling method you want to use in your entire media session.
 
@@ -303,19 +310,9 @@ var rtcMultiConnection = new RTCMultiConnection({
 </script>
 ```
 
-### onRemoteStream
+#### onRemoteStream
 
 `onRemoteStream` allows you get each new remote stream.
-
-```javascript
-var media = {
-    mediaElement: HTMLAudioElement || HTMLVideoElement,
-    stream: MediaStream,
-    blobURL: 'You can set Blob URL as [src] of video/audio element',
-    session: '',
-    direction: ''
-};
-```
 
 Example:
 
@@ -327,21 +324,23 @@ var rtcMultiConnection = new RTCMultiConnection({
 });
 ```
 
-1. mediaElement
+```javascript
+var media = {
+    mediaElement: HTMLAudioElement || HTMLVideoElement,
+    stream: MediaStream,
+    blobURL: 'You can set Blob URL as [src] of video/audio element',
+    session: '',
+    direction: ''
+};
+```
 
-You can directly append/prepend this DOM element.
-
-2. stream
-
-You can access remote media stream object.
-
-3. blobURL
-
-You can set `src` of audio or video element.
-
-4. session
-
-Using this object, you can understand what is being shared. Is it audio-only streaming or video conferencing?
+| Browser        | Support           |
+| ------------- |:-------------:|
+| `mediaElement` | You can directly append/prepend this DOM element. |
+| `stream` | You can access remote media stream object. |
+| `blobURL` | You can set `src` of audio or video element. |
+| `session` | Using this object, you can understand what is being shared. Is it audio-only streaming or video conferencing? |
+| `direction` |  This object allows you track the direction of the session. |
 
 To understand whether it is audio streaming:
 
@@ -351,9 +350,7 @@ if (media.session.isAudio()) {
 }
 ```
 
-5. direction
-
-This object allows you track the direction of the session.
+To check direction:
 
 ```javascript
 if (media.direction === Direction.OneWay) {
@@ -364,19 +361,9 @@ if (media.direction === Direction.OneWay) {
 }
 ```
 
-### onLocalStream
+#### onLocalStream
 
 This method returns `local media stream`.
-
-```javascript
-var media = {
-    mediaElement: HTMLAudioElement || HTMLVideoElement,
-    stream: LocalMediaStream,
-    blobURL: 'blob:\\'
-};
-```
-
-For explanation, see previous section.
 
 Example:
 
@@ -388,7 +375,17 @@ var rtcMultiConnection = new RTCMultiConnection({
 });
 ```
 
-### onopen
+```javascript
+var media = {
+    mediaElement: HTMLAudioElement || HTMLVideoElement,
+    stream: LocalMediaStream,
+    blobURL: 'blob:\\'
+};
+```
+
+For explanation, see previous section.
+
+#### onopen
 
 This method will be called as soon as RTCDataChannel ports `SCTP/RTP` get open.
 
@@ -403,7 +400,7 @@ var rtcMultiConnection = new RTCMultiConnection({
 });
 ```
 
-### onmessage
+#### onmessage
 
 This method will be called on each new message sent over RTCDataChannel ports.
 
@@ -417,7 +414,7 @@ var rtcMultiConnection = new RTCMultiConnection({
 });
 ```
 
-### send
+#### send
 
 This method allows you directly send file/data or text.
 
@@ -432,18 +429,9 @@ rtcMultiConnection.send(data);
 rtcMultiConnection.send('text message');
 ```
 
-### onFileProgress
+#### onFileProgress
 
 During file sharing, you can track number of items sent and how many remaining.
-
-```javascript
-var packets = {
-    remaining: number,
-    length: number,
-    sent: number || NULL,		// it is for sender
-    received: number || NULL	// it is for receiver
-};
-```
 
 Use `onFileProgress` like this:
 
@@ -459,7 +447,14 @@ var rtcMultiConnection = new RTCMultiConnection({
 });
 ```
 
-### onFileReceived
+| Browser        | Support           |
+| ------------- |:-------------:|
+| `packets.remaining` | number of packets remaining |
+| `packets.length` | total number of packets |
+| `packets.sent` | number of packets sent |
+| `packets.received` | number of packets received  |
+
+#### onFileReceived
 
 This method is called on successfully receiving the entire file.
 
@@ -469,7 +464,11 @@ onFileReceived: function (fileName) {
 }
 ```
 
-### onFileSent
+| Browser        | Support           |
+| ------------- |:-------------:|
+| `fileName` | name of the file received |
+
+#### onFileSent
 
 This method is called on successfully sending the entire file.
 
@@ -480,7 +479,12 @@ onFileSent: function (file) {
 }
 ```
 
-### onChannelError
+| Browser        | Support           |
+| ------------- |:-------------:|
+| `file.name` | name of the file sent |
+| `file.size` | size of the file sent |
+
+#### onerror
 
 On WebRTC Data Channel error.
 
@@ -488,13 +492,13 @@ Example:
 
 ```javascript
 var rtcMultiConnection = new RTCMultiConnection({
-    onChannelError: function(event) {
+    onerror: function(event) {
         console.error(event);
     }
 });
 ```
 
-### onChannelClosed
+#### onclose
 
 One one or more WebRTC Data Channel ports are dropped.
 
@@ -502,13 +506,13 @@ Example:
 
 ```javascript
 var rtcMultiConnection = new RTCMultiConnection({
-    onChannelClosed: function(event) {
+    onclose: function(event) {
         console.warn(event);
     }
 });
 ```
 
-### iceServers
+#### iceServers
 
 ```javascript
 var STUN = {
@@ -529,7 +533,7 @@ var rtcMultiConnection = new RTCMultiConnection({
 });
 ```
 
-### onNewSession
+#### onNewSession
 
 It is a reality that current WebRTC implementation supports only bidirectional session establishment. You are unable to open peer connection between 3 or more users.
 
@@ -567,31 +571,34 @@ rtcMultiConnection.connectSession({
 rtcMultiConnection.connectSession(window.tempSession);
 ```
 
-## RTCMultiConnection [Demos](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/) / [All-in-One Demo](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/)
+| RTCMultiConnection [Demos](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/) / [All-in-One Demo](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/) |
+| ------------- |
+| [video conferencing](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/videoconferencing.html) |
+| [audio conferencing](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/audioconferencing.html) |
+| [video conferencing + file sharing + text chat](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/videoconferencing-plus-filesharing-plus-textchat.html) |
+| [audio conferencing + file sharing + text chat](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/audioconferencing-plus-filesharing-plus-textchat.html) |
+| [screen sharing](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/screen-sharing.html) |
+| [screen sharing + file sharing + text chat](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/screensharing-plus-filesharing-plus-textchat.html) |
+| [file sharing + text chat](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/filesharing-plus-textchat.html) |
+| [one-to-one file sharing](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/one-to-one-filesharing.html) |
+| [video broadcasting](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/video-broadcasting.html) |
+| [video broadcasting + file sharing + text chat](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/video-broadcasting-plus-filesharing-plus-textchat.html) |
 
-1. [video conferencing](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/videoconferencing.html)
-2. [audio conferencing](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/audioconferencing.html)
-3. [video conferencing + file sharing + text chat](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/videoconferencing-plus-filesharing-plus-textchat.html)
-4. [audio conferencing + file sharing + text chat](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/audioconferencing-plus-filesharing-plus-textchat.html)
-5. [screen sharing](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/screen-sharing.html)
-6. [screen sharing + file sharing + text chat](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/screensharing-plus-filesharing-plus-textchat.html)
-7. [file sharing + text chat](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/filesharing-plus-textchat.html)
-8. [one-to-one file sharing](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/one-to-one-filesharing.html)
-9. [video broadcasting](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/video-broadcasting.html)
-10. [video broadcasting + file sharing + text chat](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/demos/video-broadcasting-plus-filesharing-plus-textchat.html)
 
-# FAQ
+## FAQ
 
-### What about interoperability?
+#### What about interoperability?
 
 RTCMultiConnection auto-handles Firefox and Chrome interoperability.
 
 In following sessions, chrome and firefox will be interoperable:
 
-1. `Session.AudioVideo`				- audio + video
-2. `Session.Audio`					- only audio
-3. `Session.Video` 					- only video
-4. `Session.Screen` 				- only screen
+| Browser        | Support           |
+| ------------- |:-------------:|
+| `Session.AudioVideo` | audio + video |
+| `Session.Audio` | only-audio |
+| `Session.Video` | only-video |
+| `Session.Screen` | only-screen |
 
 Because Firefox implemented SCTP streams and chrome opens `unreliable` RTP ports for data transmission, interoperability is not possible today.
 
@@ -599,16 +606,18 @@ Chrome's implementation of SCTP streams coming soon under a flag. Then RTCDataCh
 
 Until chrome release `reliable` **SCTP** version of **RTCDataChannel**, following sessions are **non-interoperable**:
 
-1. `Session.AudioVideoData` 		- audio + video + data
-2. `Session.AudioData` 				- audio + data
-3. `Session.VideoData` 				- video + data
-4. `Session.ScreenData` 			- screen + data
-5. `Session.Data` 					- only data
+| Browser        | Support           |
+| ------------- |:-------------:|
+| `Session.AudioVideoData` | audio + video + data |
+| `Session.AudioData` | audio + data |
+| `Session.VideoData` | video + data |
+| `Session.ScreenData` | screen + data |
+| `Session.Data` | only-data |
 
-### Possible screen sharing issues?
+#### Possible screen sharing issues?
 
 1. You're running `non-HTTPS` server
-2. Audio stream is not supported along with screen capturing stream
+2. You can't capture **audio stream** along with **screen capturing** stream.
 3. In old chrome; **Enable screen capture support in getUserMedia()** flag is not enabled via `chrome://flags`
 
-### Have any question? Email at: muazkh@gmail.com
+#### Have any question? Email at: muazkh@gmail.com
