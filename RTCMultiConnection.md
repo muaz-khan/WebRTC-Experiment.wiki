@@ -241,7 +241,7 @@ new RTCMultiConnection(configuration).initSession();
 
 `direction` object allows you set the direction of your entire media session.
 
-| Browser        | Support           |
+| --- | --- |
 | ------------- |:-------------:|
 | `Direction.OneToOne` | one-to-one |
 | `Direction.OneToMany` | one-to-many |
@@ -253,7 +253,7 @@ new RTCMultiConnection(configuration).initSession();
 
 `session` object allows you set kind of session you want to be established.
 
-| Browser        | Support           |
+| --- | --- |
 | ------------- |:-------------:|
 | `Session.AudioVideoData` | audio + video + data |
 | `Session.AudioVideo` | audio + video |
@@ -324,23 +324,13 @@ var rtcMultiConnection = new RTCMultiConnection({
 });
 ```
 
-```javascript
-var media = {
-    mediaElement: HTMLAudioElement || HTMLVideoElement,
-    stream: MediaStream,
-    blobURL: 'You can set Blob URL as [src] of video/audio element',
-    session: '',
-    direction: ''
-};
-```
-
-| Browser        | Support           |
+| --- | --- |
 | ------------- |:-------------:|
-| `mediaElement` | You can directly append/prepend this DOM element. |
-| `stream` | You can access remote media stream object. |
-| `blobURL` | You can set `src` of audio or video element. |
-| `session` | Using this object, you can understand what is being shared. Is it audio-only streaming or video conferencing? |
-| `direction` |  This object allows you track the direction of the session. |
+| `media.mediaElement` | `HTMLAudioElement` or `HTMLVideoElement` |
+| `media.stream` | Remote MediaStream |
+| `media.blobURL` | `src` of audio or video element. |
+| `media.session` | Using this object, you can understand what is being shared. Is it audio-only streaming or video conferencing? |
+| `media.direction` |  This object allows you track the direction of the session. |
 
 To understand whether it is audio streaming:
 
@@ -375,13 +365,11 @@ var rtcMultiConnection = new RTCMultiConnection({
 });
 ```
 
-```javascript
-var media = {
-    mediaElement: HTMLAudioElement || HTMLVideoElement,
-    stream: LocalMediaStream,
-    blobURL: 'blob:\\'
-};
-```
+| --- | --- |
+| ------------- |:-------------:|
+| `media.mediaElement` | `HTMLAudioElement` or `HTMLVideoElement` |
+| `media.stream` | LocalMediaStream |
+| `media.blobURL` | `src` of audio or video element. |
 
 For explanation, see previous section.
 
@@ -447,7 +435,7 @@ var rtcMultiConnection = new RTCMultiConnection({
 });
 ```
 
-| Browser        | Support           |
+| --- | --- |
 | ------------- |:-------------:|
 | `packets.remaining` | number of packets remaining |
 | `packets.length` | total number of packets |
@@ -464,7 +452,7 @@ onFileReceived: function (fileName) {
 }
 ```
 
-| Browser        | Support           |
+| --- | --- |
 | ------------- |:-------------:|
 | `fileName` | name of the file received |
 
@@ -479,7 +467,7 @@ onFileSent: function (file) {
 }
 ```
 
-| Browser        | Support           |
+| --- | --- |
 | ------------- |:-------------:|
 | `file.name` | name of the file sent |
 | `file.size` | size of the file sent |
@@ -543,6 +531,13 @@ So, `onNewSession` method is called on each new session-participant because **a 
 
 To understand `onNewSession` better, consider it as `on new user` or `on new participant`.
 
+| --- | --- |
+| ------------- |:-------------:|
+| `session.userid` | unique id of the user  |
+| `session.sessionid` | unique id of the entire session |
+| `session.session` | audio, video, data or screen sharing session |
+| `session.direction` | one-way, many-to-many or one-to-one |
+
 ```javascript
 onNewSession: function (session) {
     // session.userid
@@ -593,7 +588,7 @@ RTCMultiConnection auto-handles Firefox and Chrome interoperability.
 
 In following sessions, chrome and firefox will be interoperable:
 
-| Browser        | Support           |
+| --- | --- |
 | ------------- |:-------------:|
 | `Session.AudioVideo` | audio + video |
 | `Session.Audio` | only-audio |
@@ -606,7 +601,7 @@ Chrome's implementation of SCTP streams coming soon under a flag. Then RTCDataCh
 
 Until chrome release `reliable` **SCTP** version of **RTCDataChannel**, following sessions are **non-interoperable**:
 
-| Browser        | Support           |
+| --- | --- |
 | ------------- |:-------------:|
 | `Session.AudioVideoData` | audio + video + data |
 | `Session.AudioData` | audio + data |
