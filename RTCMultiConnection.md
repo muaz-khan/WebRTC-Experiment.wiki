@@ -1,3 +1,9 @@
+#### Note — it is old version (v1.0) — for latest version of RTCMultiConnection library, [visit here](http:/bit.ly/RTCMultiConnection-Documentation).
+
+
+***
+
+
 **RTCMultiConnection** highly simplifies multi-user connectivity along with multi-session establishment. 
 
 First of all, try [all-in-one RTCMultiConnection test](https://googledrive.com/host/0B6GWd_dUUTT8RzVSRVU2MlIxcm8/RTCMultiConnection/).
