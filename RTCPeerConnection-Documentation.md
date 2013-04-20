@@ -1,3 +1,6 @@
+#### This documentation is considered old; for latest documentation: [visit here](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/RTCPeerConnection)
+
+----
 **RTCPeerConnection.js** is a js-wrapper library for **RTCWeb APIs**. 
 
 It not only simplifies coding but also handles complex cross browser implementations. 
@@ -327,9 +330,9 @@ You just need to exchange offer and answer between them using your preferable si
 
 #### RTCPeerConnection's history
 
-1. [RTCPeerConnection-v1.5.js](https://github.com/muaz-khan/WebRTC-Experiment/blob/master/RTCPeerConnection-v1.5.js)
-2. [RTCPeerConnection-v1.4.js](https://github.com/muaz-khan/WebRTC-Experiment/blob/master/RTCPeerConnection-v1.4.js)
-3. [RTCPeerConnection-v1.3.js](https://github.com/muaz-khan/WebRTC-Experiment/blob/master/RTCPeerConnection-v1.3.js)
-4. [RTCPeerConnection-v1.2.js](https://github.com/muaz-khan/WebRTC-Experiment/blob/master/RTCPeerConnection-v1.2.js)
-5. [RTCPeerConnection-v1.1.js](https://github.com/muaz-khan/WebRTC-Experiment/blob/master/RTCPeerConnection-v1.1.js)
-6. [RTCPeerConnection.js](https://github.com/muaz-khan/WebRTC-Experiment/blob/master/RTCPeerConnection.js)
+1. [RTCPeerConnection-v1.5.js](https://bit.ly/RTCPeerConnection-v1-5)
+2. [RTCPeerConnection-v1.4.js](https://bit.ly/RTCPeerConnection-v1-4)
+3. [RTCPeerConnection-v1.3.js](https://bit.ly/RTCPeerConnection-v1-3)
+4. [RTCPeerConnection-v1.2.js](https://bit.ly/RTCPeerConnection-v1-2)
+5. [RTCPeerConnection-v1.1.js](https://bit.ly/RTCPeerConnection-v1-1)
+6. [RTCPeerConnection.js](https://bit.ly/RTCPeerConnection-v1-0)
