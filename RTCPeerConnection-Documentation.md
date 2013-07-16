@@ -25,7 +25,7 @@ var configuration = {
     offerSDP: offerSDP_sent_from_offerer,
 
     onICE: function (candidate) {},
-    onRemmoteSteam: function (stream) {},
+    onRemoteStream: function (stream) {},
 
     onOfferSDP: function (offerSDP) {},
     onAnswerSDP: function (answerSDP) {},
@@ -74,7 +74,7 @@ onICE: function (_RTCIceCandidate) {
 
 You can use SIP or any other signaling method to send these ICE candidates on the other end.
 
-#### onRemmoteSteam
+#### onRemoteStream
 
 `RTCPeerConnection` will call this method as soon as `peer.onaddstream` event will fire. `RTCPeerConnection` will pass `RemoteStream` object over this method:
 
