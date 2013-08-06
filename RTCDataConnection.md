@@ -1,3 +1,11 @@
+**RTCDataConnection** is obsolete. It is strongly recommended to try **RTCMultiConnection** instead:
+
+https://github.com/muaz-khan/WebRTC-Experiment/tree/master/RTCMultiConnection
+
+=
+=
+=
+
 **RTCDataConnection** is a library sits top of **RTCPeerConnection** and **RTCDataChannel** to bring easiest file and data sharing experience. **RTCDataConnection** auto-handles multi-user data connectivity like [file broadcasting](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/p2p-share) or [group file sharing](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/file-hangout).
 
 ***
