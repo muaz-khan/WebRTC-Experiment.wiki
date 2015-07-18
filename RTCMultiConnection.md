@@ -615,7 +615,7 @@ Until chrome release `reliable` **SCTP** version of **RTCDataChannel**, followin
 | `Session.ScreenData` | screen + data |
 | `Session.Data` | only-data |
 
-#### Possible screen sharing issues?
+#### Possible screen sharing issues??
 
 1. You're running `non-HTTPS` server
 2. You can't capture **audio stream** along with **screen capturing** stream.
