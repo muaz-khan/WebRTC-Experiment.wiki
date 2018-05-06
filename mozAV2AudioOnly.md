@@ -7,10 +7,10 @@
 // keep "audioContext" global to make sure "destination" isn't auto disconnected.
 var audioContext, microphone, audioDestination;
 
-navigator.mozGetUserMedia({
+navigator.mediaDevices.getUserMedia({
     audio: true,
     video: true
-}, function(avStream) {
+}).then(function(avStream) {
     audioContext = new AudioContext();
 
     // simply connect with audio (live) APM source
@@ -26,5 +26,29 @@ navigator.mozGetUserMedia({
     audio.controls = true;
     audio.play();
     document.body.appendChild(audio);
-}, function(error) {});
+}).catch(function(error) {});
+```
+
+# Construct New MediaStream
+
+```javascript
+var audioOnlyStream = new MediaStream();
+
+cameraStream.getAudioTracks().forEach(function(audioTrack) {
+    audioOnlyStream.addTrack(audioTrack);
+});
+
+var recorder = new MediaRecorder(audioOnlyStream);
+```
+
+# removeTrack (video track)
+
+```javascript
+cameraStream.getVideoTracks().forEach(function(videoTrack) {
+    cameraStream.addTrack(videoTrack);
+});
+
+// now cameraStream has no video tracks
+// it has only audio tracks
+var recorder = new MediaRecorder(cameraStream);
 ```
