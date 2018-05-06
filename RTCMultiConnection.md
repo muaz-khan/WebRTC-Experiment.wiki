@@ -1,3 +1,10 @@
+# DEPRECATED
+> This wiki was written in 2013. That's why it is now deprecated.
+>
+> You can try this demo instead: https://github.com/muaz-khan/RTCMultiConnection
+
+---
+
 #### Note — it is old version (v1.0) — for latest version of RTCMultiConnection library, [visit here](http:/bit.ly/RTCMultiConnection-Documentation).
 
 
