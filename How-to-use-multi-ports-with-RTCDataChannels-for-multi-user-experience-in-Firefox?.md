@@ -1,3 +1,8 @@
+# DEPRECATED
+> This wiki was written in 2013. That's why it is now deprecated.
+
+---
+
 In [RTCPeerConnection-v1.4.js](https://bit.ly/RTCPeerConnection-v1-4); answerer opens data channel before offerer.
 
 So, generate 2 random ports when you're trying to create answer:
