@@ -1,3 +1,10 @@
+# DEPRECATED
+> This wiki was written in 2013. That's why it is now deprecated.
+>
+> You can try this demo instead: https://webrtc.github.io/samples/src/content/datachannel/basic/
+
+---
+
 #### Copy/paste below code in the console section of Firefox/Firebug:
 
 ```javascript
