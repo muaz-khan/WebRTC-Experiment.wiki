@@ -1,3 +1,10 @@
+# DEPRECATED
+> This wiki was written in 2013. That's why it is now deprecated.
+>
+> You can try this demo instead: https://github.com/muaz-khan/RTCMultiConnection
+
+---
+
 #### This documentation is considered old; for latest documentation: [visit here](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/RTCPeerConnection)
 
 ----
